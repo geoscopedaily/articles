@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GeoScope Daily | Special Bulletin</title>
+  <style>
+    :root {
+      --bg: #f5f5f5;
+      --card: #ffffff;
+      --text: #171717;
+      --muted: #737373;
+      --border: #d4d4d4;
+      --soft: #e5e5e5;
+      --accent: #b91c1c;
+      --accent-bg: #fef2f2;
+      --note-bg: #17202a;
+      --note-text: #f5f5f5;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --shadow: 0 1px 2px rgba(0,0,0,0.06), 0 6px 20px rgba(0,0,0,0.04);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 18px 0;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 4px 0;
+    }
+
+    .site-title {
+      margin: 0;
+      font-size: 34px;
+      line-height: 1.1;
+    }
+
+    .site-subtitle {
+      margin: 6px 0 0 0;
+      font-size: 14px;
+      color: #525252;
+    }
+
+    .date-block {
+      text-align: right;
+      color: var(--muted);
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    main {
+      padding: 32px 0;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 32px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .article-head {
+      padding: 28px 32px;
+      border-bottom: 1px solid var(--soft);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-bg);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 8px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .headline {
+      margin: 0;
+      font-size: 46px;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+
+    .dek {
+      margin: 16px 0 0 0;
+      font-size: 20px;
+      color: #525252;
+    }
+
+    .meta {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .article-body {
+      padding: 30px 32px 34px;
+      font-size: 18px;
+      line-height: 1.8;
+    }
+
+    .article-body p {
+      margin: 0 0 24px 0;
+    }
+
+    .info-box, .side-card, .delivery-card {
+      background: #fff;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+
+    .info-box {
+      border: 1px solid var(--soft);
+      background: #fafafa;
+      margin: 28px 0;
+    }
+
+    .section-label {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .quote {
+      margin: 28px 0;
+      padding: 16px 18px;
+      border-left: 4px solid #171717;
+      background: #fafafa;
+      border-radius: 0 18px 18px 0;
+      font-size: 24px;
+      font-style: italic;
+      color: #404040;
+    }
+
+    .editors-note {
+      margin-top: 34px;
+      background: var(--note-bg);
+      color: var(--note-text);
+      border-radius: 24px;
+      padding: 22px 24px;
+    }
+
+    .editors-note .section-label {
+      color: #a3a3a3;
+    }
+
+    aside {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .side-card h3 {
+      margin: 8px 0 12px;
+      font-size: 24px;
+      line-height: 1.2;
+    }
+
+    .side-card ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .side-card li {
+      margin-bottom: 10px;
+      color: #404040;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .delivery-card {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+    }
+
+    .delivery-card p:last-child,
+    .side-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .small-text {
+      font-size: 14px;
+      line-height: 1.7;
+      color: #404040;
+    }
+
+    .mono {
+      font-weight: 600;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .headline {
+        font-size: 34px;
+      }
+
+      .header-inner {
+        flex-direction: column;
+      }
+
+      .date-block {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <div>
+        <p class="eyebrow">GeoScope Daily</p>
+        <h1 class="site-title">GeoScope Daily</h1>
+        <p class="site-subtitle">Professional geospatial reporting, policy updates, and GIS industry news</p>
+      </div>
+      <div class="date-block">
+        <div>Special Bulletin</div>
+        <div>April 1, 2026</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container layout">
+      <section>
+        <article class="card">
+          <div class="article-head">
+            <div class="badge">Breaking Industry News</div>
+            <h2 class="headline">Geospatial Professional Network Announces New Name Following Reported Trademark Review</h2>
+            <p class="dek">Organization says longstanding rebrand from URISA to GPN will now be followed by another transition to a new acronym: NOPE.</p>
+            <div class="meta">
+              <span>By Staff Writer</span>
+              <span>Industry Affairs Desk</span>
+              <span>6 min read</span>
+            </div>
+          </div>
+
+          <div class="article-body">
+            <p>The Geospatial Professional Network, widely known as GPN and formerly known as the Urban and Regional Information Systems Association, is preparing for yet another public-facing naming change, according to a statement circulating across the geospatial community this morning.</p>
+
+            <p>The organization has long been recognized as a professional home for GIS practitioners, public-sector mapping professionals, analysts, and geospatial leaders. Originally incorporated in 1966 as URISA, the nonprofit 501(c)(3) association recently began operating under the name <strong>Geospatial Professional Network</strong> in an effort to better reflect the modern geospatial profession and the growing diversity of its membership.</p>
+
+            <p>GPN has positioned itself as a community built around professional education, peer networking, ethical standards, and career development. Its mission has centered on supporting both emerging and experienced GIS professionals while helping members strengthen their organizations and shape the future of the field.</p>
+
+            <div class="info-box">
+              <p class="section-label">Background</p>
+              <p>URISA, incorporated in 1966, recently began doing business as the <strong>Geospatial Professional Network (GPN)</strong>. The organization’s official website is listed as <span class="mono">thegpn.org</span>.</p>
+            </div>
+
+            <p>But in a development that observers described as “surprisingly on-brand for the geospatial profession,” sources say the organization has encountered trademark and intellectual property complications involving the GPN name. Those concerns have reportedly prompted leadership to consider a new identity intended to preserve continuity while avoiding additional legal friction.</p>
+
+            <p>The proposed replacement name is <strong>NOPE</strong>, short for <strong>National Organization of Pending Edits</strong>. According to those familiar with the matter, the new title was chosen for its immediate relevance to GIS professionals, many of whom know the tension of unfinished edit sessions, schema changes, locked layers, and enterprise updates waiting for final approval.</p>
+
+            <p>Several professionals contacted for comment said the acronym was “unexpectedly accurate,” noting that pending edits may be one of the few concepts capable of uniting local government GIS staff, consultants, utility mappers, and regional planning teams under a single banner.</p>
+
+            <div class="quote">“In many ways, National Organization of Pending Edits may be the most authentic name the profession has ever had.”</div>
+
+            <p>While no formal launch timeline has been confirmed, insiders say branding mockups, transition language, and member messaging materials are already being reviewed. One draft communication reportedly describes the new identity as a natural fit for professionals who “save often, reconcile carefully, and never fully trust a parcel layer until the map service refreshes.”</p>
+
+            <p>At press time, longtime GIS professionals were split on whether the name change was surprising, overdue, or simply inevitable.</p>
+
+            <div class="editors-note">
+              <p class="section-label">Editor’s Note</p>
+              <p>This article is an April Fools’ joke created for Ryan Norton, with admiration for his deep involvement in URISA/GPN and his service as a past president.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <aside>
+        <div class="side-card">
+          <p class="section-label">About the Organization</p>
+          <h3>From URISA to GPN to NOPE?</h3>
+          <ul>
+            <li><strong>Original name:</strong> Urban and Regional Information Systems Association (URISA)</li>
+            <li><strong>Incorporated:</strong> 1966</li>
+            <li><strong>Status:</strong> Nonprofit 501(c)(3)</li>
+            <li><strong>Recent public-facing name:</strong> Geospatial Professional Network (GPN)</li>
+            <li><strong>Proposed new acronym:</strong> NOPE</li>
+          </ul>
+        </div>
+
+        <div class="side-card">
+          <p class="section-label">Why “NOPE” Works</p>
+          <ul>
+            <li>Recognizable to anyone who has ever left an edit session open too long.</li>
+            <li>Believable enough to trigger immediate concern in GIS circles.</li>
+            <li>Absurd enough to land perfectly once the joke sets in.</li>
+          </ul>
+        </div>
+
+        <div class="delivery-card">
+          <p class="section-label" style="color:#b45309;">Suggested delivery</p>
+          <p class="small-text">Send Ryan the link with a calm message like: “Not sure if you saw this yet, but this is a pretty wild branding pivot.”</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
